@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مترجم هوشمند جامع</title>
+    <title>Ultimate Translator</title>
     
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
@@ -11,7 +11,6 @@
     <link rel="apple-touch-icon" href="icon.svg">
     <meta name="theme-color" content="#4f46e5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -38,23 +37,14 @@
 
     <style>
         body { font-family: 'Vazirmatn', sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+        html[lang="en"] body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
         textarea, #output-display { user-select: text; }
         textarea { resize: none; }
-        
-        /* Custom Scrollbar */
         .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
         .custom-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
         .dark .custom-scroll::-webkit-scrollbar-thumb { background-color: #475569; }
-
-        /* Typing Cursor */
-        .typing-cursor::after {
-            content: '│';
-            display: inline-block;
-            animation: blink 1s step-end infinite;
-            color: #3b82f6;
-            font-weight: bold;
-        }
+        .typing-cursor::after { content: '│'; display: inline-block; animation: blink 1s step-end infinite; color: #3b82f6; font-weight: bold; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
     </style>
 </head>
@@ -63,29 +53,22 @@
     <!-- Navbar -->
     <nav class="w-full px-4 md:px-8 py-3 flex justify-between items-center bg-white dark:bg-dark-card shadow-sm sticky top-0 z-40 border-b border-gray-200 dark:border-dark-border safe-area-pt">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-600/20">
+            <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 flex-shrink-0">
                 <img src="icon.svg" class="w-8 h-8" alt="Logo">
             </div>
-            <h1 class="font-bold text-lg hidden sm:block tracking-tight">Ultimate Translator <span class="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">Pro</span></h1>
+            <h1 class="font-bold text-lg hidden sm:block tracking-tight" data-i18n="appTitle">Ultimate Translator</h1>
+            <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full hidden sm:inline-block font-bold">Pro</span>
         </div>
         <div class="flex gap-2">
-            <button onclick="toggleDrawer('edu')" class="relative p-2.5 rounded-xl hover:bg-yellow-50 dark:hover:bg-yellow-900/20 text-gray-600 dark:text-gray-300 transition-colors group" title="نکات آموزشی">
+            <button onclick="toggleDrawer('edu')" class="relative p-2.5 rounded-xl hover:bg-yellow-50 dark:hover:bg-yellow-900/20 text-gray-600 dark:text-gray-300 transition-colors group">
                 <i data-lucide="book-open" class="w-5 h-5 group-hover:text-yellow-600 dark:group-hover:text-yellow-400 transition-colors"></i>
-                <span id="new-tip-dot" class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full hidden"></span>
+                <span id="new-tip-dot" class="absolute top-2 right-2 rtl:right-2 ltr:left-auto ltr:right-2 w-2 h-2 bg-red-500 rounded-full hidden"></span>
             </button>
-            
-            <button onclick="toggleDrawer('history')" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition-colors">
-                <i data-lucide="history" class="w-5 h-5"></i>
-            </button>
-            
-            <button onclick="toggleTheme()" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400 transition-colors">
-                <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
-            </button>
-            
+            <button onclick="toggleDrawer('history')" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition-colors"><i data-lucide="history" class="w-5 h-5"></i></button>
+            <button onclick="toggleTheme()" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400 transition-colors"><i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i></button>
             <button onclick="toggleSettings()" class="p-2.5 rounded-xl bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition-colors relative">
                 <i data-lucide="settings-2" class="w-5 h-5"></i>
-                 <!-- Tone Indicator Dot -->
-                 <span id="active-tone-dot" class="absolute top-2 right-2 w-2 h-2 bg-green-500 rounded-full hidden"></span>
+                 <span id="active-tone-dot" class="absolute top-2 right-2 rtl:right-2 ltr:left-auto ltr:right-2 w-2 h-2 bg-green-500 rounded-full hidden"></span>
             </button>
         </div>
     </nav>
@@ -101,169 +84,97 @@
             </div>
 
             <div class="relative w-full lg:w-96 group">
-                <select id="model-select" class="w-full appearance-none bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 text-sm rounded-xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer font-mono dir-ltr text-left">
-                    <option value="" disabled selected>در حال بارگذاری...</option>
+                <select id="model-select" class="w-full appearance-none bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 text-sm rounded-xl px-4 py-3 pr-10 rtl:pr-10 rtl:pl-4 ltr:pl-4 ltr:pr-10 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all cursor-pointer font-mono text-left dir-ltr">
+                    <option value="" disabled selected data-i18n="loading">Loading...</option>
                 </select>
-                <i data-lucide="chevron-down" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
-                <button onclick="fetchModels(true)" id="refresh-btn" class="absolute left-10 top-1/2 -translate-y-1/2 p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors text-gray-500">
+                <i data-lucide="chevron-down" class="absolute rtl:left-3 ltr:right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
+                <button onclick="fetchModels(true)" id="refresh-btn" class="absolute rtl:left-10 ltr:right-10 top-1/2 -translate-y-1/2 p-1.5 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors text-gray-500">
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
         </div>
 
         <!-- Translator Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_4rem_1fr] gap-0 items-stretch h-auto lg:h-[550px] bg-transparent rounded-3xl overflow-hidden">
-            
-            <!-- 1. SOURCE Box -->
-            <div class="flex flex-col bg-white dark:bg-dark-card rounded-t-3xl lg:rounded-l-3xl lg:rounded-tr-none lg:rounded-br-none border border-gray-200 dark:border-dark-border z-10 h-[300px] lg:h-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_4rem_1fr] gap-0 items-stretch h-auto lg:h-[550px] bg-transparent rounded-3xl overflow-hidden shadow-sm">
+            <!-- SOURCE -->
+            <div class="flex flex-col bg-white dark:bg-dark-card rounded-t-3xl lg:rounded-t-none lg:rtl:rounded-r-3xl lg:ltr:rounded-l-3xl border border-gray-200 dark:border-dark-border z-10 h-[300px] lg:h-auto transition-colors">
                 <div class="px-5 py-4 border-b border-gray-100 dark:border-dark-border flex justify-between items-center bg-gray-50/50 dark:bg-dark-bg/30">
-                    <select id="source-lang" class="bg-transparent font-bold text-blue-600 dark:text-blue-400 text-sm md:text-base cursor-pointer focus:outline-none w-full max-w-[70%]">
-                        <option value="auto" class="font-bold">✨ تشخیص خودکار</option>
-                        <option disabled>──────────</option>
-                        <option value="fa">فارسی</option>
-                        <option value="en" selected>English</option>
-                        <option value="ar">العربية</option>
-                        <option value="de">Deutsch</option>
-                        <option value="fr">Français</option>
-                        <option value="es">Español</option>
-                        <option value="tr">Türkçe</option>
-                        <option value="ru">Russian</option>
-                        <option value="ja">Japanese</option>
-                        <option value="zh">Chinese</option>
-                    </select>
+                    <select id="source-lang" class="bg-transparent font-bold text-indigo-600 dark:text-indigo-400 text-sm md:text-base cursor-pointer focus:outline-none w-full max-w-[70%]"></select>
                     <div class="flex gap-2">
-                        <button onclick="handlePaste()" class="text-gray-400 hover:text-blue-500"><i data-lucide="clipboard" class="w-4 h-4"></i></button>
+                        <button onclick="handlePaste()" class="text-gray-400 hover:text-indigo-500"><i data-lucide="clipboard" class="w-4 h-4"></i></button>
                         <button onclick="handleClear()" class="text-gray-400 hover:text-red-500"><i data-lucide="x" class="w-4 h-4"></i></button>
                     </div>
                 </div>
-                <div class="flex-1 relative">
-                    <textarea id="input-text" class="w-full h-full p-6 bg-transparent border-none focus:ring-0 text-lg leading-8 text-gray-800 dark:text-gray-100 custom-scroll placeholder-gray-300 dark:placeholder-gray-600" placeholder="متن را وارد کنید..."></textarea>
-                </div>
-                <div class="px-5 py-2 text-right text-xs text-gray-400 border-t border-gray-100 dark:border-dark-border bg-gray-50/30">
-                    <span id="char-count">0</span> chars
-                </div>
+                <div class="flex-1 relative"><textarea id="input-text" class="w-full h-full p-6 bg-transparent border-none focus:ring-0 text-lg leading-8 text-gray-800 dark:text-gray-100 custom-scroll placeholder-gray-300 dark:placeholder-gray-600" placeholder="..."></textarea></div>
+                <div class="px-5 py-2 text-right rtl:text-right ltr:text-left text-xs text-gray-400 border-t border-gray-100 dark:border-dark-border bg-gray-50/30"><span id="char-count">0</span> <span data-i18n="chars">chars</span></div>
             </div>
-
-            <!-- 2. SWAP Column -->
+            <!-- SWAP -->
             <div class="relative flex items-center justify-center bg-gray-100 dark:bg-dark-bg lg:bg-transparent py-4 lg:py-0 z-20">
                 <div class="hidden lg:block absolute w-[1px] h-full bg-gray-200 dark:border-dark-border left-1/2 -translate-x-1/2"></div>
-                <button onclick="handleSwap()" class="relative z-10 bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-600 p-3 rounded-full shadow-md text-blue-600 hover:text-blue-700 hover:shadow-lg hover:scale-110 active:rotate-180 transition-all duration-300 group">
-                    <i data-lucide="arrow-right-left" class="w-5 h-5 hidden lg:block"></i>
-                    <i data-lucide="arrow-down-up" class="w-5 h-5 lg:hidden"></i>
+                <button onclick="handleSwap()" class="relative z-10 bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-600 p-3 rounded-full shadow-md text-indigo-600 hover:text-indigo-700 hover:shadow-lg hover:scale-110 active:rotate-180 transition-all duration-300 group">
+                    <i data-lucide="arrow-right-left" class="w-5 h-5 hidden lg:block"></i><i data-lucide="arrow-down-up" class="w-5 h-5 lg:hidden"></i>
                 </button>
             </div>
-
-            <!-- 3. TARGET Box -->
-            <div class="flex flex-col bg-white dark:bg-dark-card rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-none lg:rounded-tl-none border border-gray-200 dark:border-dark-border z-10 h-[300px] lg:h-auto">
-                <div class="px-5 py-4 border-b border-gray-100 dark:border-dark-border flex justify-between items-center bg-blue-50/50 dark:bg-blue-900/10">
-                    <select id="target-lang" class="bg-transparent font-bold text-gray-700 dark:text-gray-200 text-sm md:text-base cursor-pointer focus:outline-none w-full max-w-[70%]">
-                        <option value="fa" selected>فارسی</option>
-                        <option value="en">English</option>
-                        <option value="ar">العربية</option>
-                        <option value="de">Deutsch</option>
-                        <option value="fr">Français</option>
-                        <option value="es">Español</option>
-                        <option value="tr">Türkçe</option>
-                        <option value="ru">Russian</option>
-                        <option value="ja">Japanese</option>
-                        <option value="zh">Chinese</option>
-                    </select>
-                    <button onclick="handleCopy()" class="text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-gray-700 p-1.5 rounded-lg transition-colors"><i data-lucide="copy" class="w-4 h-4"></i></button>
+            <!-- TARGET -->
+            <div class="flex flex-col bg-white dark:bg-dark-card rounded-b-3xl lg:rounded-b-none lg:rtl:rounded-l-3xl lg:ltr:rounded-r-3xl border border-gray-200 dark:border-dark-border z-10 h-[300px] lg:h-auto transition-colors">
+                <div class="px-5 py-4 border-b border-gray-100 dark:border-dark-border flex justify-between items-center bg-indigo-50/50 dark:bg-indigo-900/10">
+                    <select id="target-lang" class="bg-transparent font-bold text-gray-700 dark:text-gray-200 text-sm md:text-base cursor-pointer focus:outline-none w-full max-w-[70%]"></select>
+                    <button onclick="handleCopy()" class="text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-gray-700 p-1.5 rounded-lg transition-colors"><i data-lucide="copy" class="w-4 h-4"></i></button>
                 </div>
                 <div class="flex-1 relative bg-gray-50/30 dark:bg-dark-bg/30 overflow-hidden">
                     <div id="output-display" class="w-full h-full p-6 text-lg leading-8 text-gray-800 dark:text-gray-100 custom-scroll overflow-y-auto break-words whitespace-pre-wrap min-h-[200px] dir-rtl relative outline-none"></div>
-                    <div id="output-placeholder" class="absolute top-6 right-6 text-gray-300 dark:text-gray-600 pointer-events-none select-none text-lg flex items-center gap-2">
-                        <i data-lucide="terminal" class="w-5 h-5 opacity-50"></i> منتظر ترجمه...
+                    <div id="output-placeholder" class="absolute top-6 right-6 rtl:right-6 ltr:left-6 text-gray-300 dark:text-gray-600 pointer-events-none select-none text-lg flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-5 h-5 opacity-50"></i> <span data-i18n="waiting">Waiting...</span>
                     </div>
                 </div>
-                <div class="px-5 py-2 flex justify-between items-center text-xs text-blue-500 border-t border-gray-100 dark:border-dark-border bg-blue-50/10">
-                    <span id="model-badge" class="opacity-0 transition-opacity">Model Info</span>
-                    <span id="edu-status" class="text-yellow-600 dark:text-yellow-500 opacity-0 transition-opacity flex items-center gap-1 font-medium">
-                        <i data-lucide="sparkles" class="w-3 h-3"></i> تولید نکته آموزشی...
-                    </span>
+                <div class="px-5 py-2 flex justify-between items-center text-xs text-indigo-500 border-t border-gray-100 dark:border-dark-border bg-indigo-50/10">
+                    <span id="model-badge" class="opacity-0 transition-opacity">Model</span>
+                    <span id="edu-status" class="text-yellow-600 dark:text-yellow-500 opacity-0 transition-opacity flex items-center gap-1 font-medium"><i data-lucide="sparkles" class="w-3 h-3"></i> <span data-i18n="generatingTip">Generating...</span></span>
                 </div>
             </div>
         </div>
 
-        <!-- Action Button -->
         <div class="sticky bottom-6 z-30 flex justify-center px-4">
-            <button onclick="translateText()" id="translate-btn" class="w-full max-w-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg py-4 rounded-2xl shadow-xl shadow-blue-600/20 transition-all transform active:scale-[0.98] flex justify-center items-center gap-3 group border-b-4 border-blue-800 active:border-b-0 active:translate-y-1">
-                <span>ترجمه و آموزش</span>
-                <i data-lucide="zap" class="w-5 h-5 group-hover:fill-current transition-colors"></i>
+            <button onclick="translateText()" id="translate-btn" class="w-full max-w-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg py-4 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all transform active:scale-[0.98] flex justify-center items-center gap-3 group border-b-4 border-indigo-800 active:border-b-0 active:translate-y-1">
+                <span data-i18n="translateBtn">Translate</span><i data-lucide="zap" class="w-5 h-5 group-hover:fill-current transition-colors"></i>
             </button>
         </div>
-
     </main>
 
     <!-- Settings Modal -->
     <div id="settings-modal" class="fixed inset-0 z-[100] hidden">
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleSettings()"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-md bg-white dark:bg-dark-card rounded-3xl p-6 shadow-2xl transform scale-95 opacity-0 transition-all max-h-[90vh] flex flex-col" id="settings-content">
-            
             <div class="flex justify-between items-center mb-4 border-b border-gray-100 dark:border-dark-border pb-4">
-                 <h2 class="text-xl font-bold dark:text-white">تنظیمات پیشرفته</h2>
+                 <h2 class="text-xl font-bold dark:text-white" data-i18n="settingsTitle">Settings</h2>
                  <button onclick="toggleSettings()"><i data-lucide="x" class="w-6 h-6 text-gray-400"></i></button>
             </div>
-            
             <div class="space-y-5 overflow-y-auto custom-scroll pr-2 flex-1">
-                <!-- Tone -->
                 <div>
-                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2">
-                         <i data-lucide="message-square" class="w-4 h-4 text-blue-500"></i>
-                         لحن ترجمه (Tone)
-                    </label>
-                    <select id="tone-select" class="w-full p-3 bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded-xl dark:text-white outline-none cursor-pointer hover:border-blue-400 transition-colors">
-                        <option value="normal">🔵 معمولی (Standard)</option>
-                        <option value="formal">👔 رسمی و اداری (Professional)</option>
-                        <option value="informal">🤝 دوستانه و صمیمی (Friendly)</option>
-                        <option value="academic">🎓 آکادمیک و علمی (Academic)</option>
-                        <option value="technical">⚙️ تخصصی و فنی (Technical)</option>
-                        <option value="simple">👶 ساده و روان (Simple)</option>
-                        <option value="story">📖 داستانی و روایی (Story)</option>
-                        <option value="sarcastic">😏 کنایه‌آمیز (Sarcastic)</option>
-                        <option value="witty">😎 شوخ‌طبع (Witty)</option>
-                        <option value="kids">🎈 کودکانه (For Kids)</option>
-                        <option value="angry">😡 عصبانی (Angry)</option>
-                        <option value="romantic">❤️ عاشقانه (Romantic)</option>
-                        <option value="poetic">📜 شاعرانه (Poetic)</option>
-                        <option value="emoji">😀 پر از ایموجی (Emoji Heavy)</option>
-                        <option value="bullet">📝 نکته‌وار و لیست (Bullet Points)</option>
-                    </select>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-green-500"></i><span data-i18n="appLangLabel">App Language</span></label>
+                    <select id="app-lang-select" onchange="setAppLanguage(this.value)" class="w-full p-3 bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded-xl dark:text-white outline-none cursor-pointer"><option value="fa">فارسی (Persian)</option><option value="en">English (انگلیسی)</option></select>
                 </div>
-
-                <!-- Gemini Keys -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                         <label class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Google Gemini Keys</label>
-                         <button onclick="addKeyField('gemini')" class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded hover:bg-blue-100 transition">+ افزودن</button>
-                    </div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4 text-blue-500"></i><span data-i18n="toneLabel">Tone</span></label>
+                    <select id="tone-select" class="w-full p-3 bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded-xl dark:text-white outline-none cursor-pointer hover:border-indigo-400 transition-colors"></select>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2"><label class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Google Gemini Keys</label><button onclick="addKeyField('gemini')" class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded hover:bg-blue-100 transition" data-i18n="addBtn">+ Add</button></div>
                     <div id="gemini-keys-container" class="space-y-2"></div>
                 </div>
-
-                <!-- OpenRouter Keys -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                         <label class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase">OpenRouter Keys</label>
-                         <button onclick="addKeyField('openrouter')" class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded hover:bg-purple-100 transition">+ افزودن</button>
-                    </div>
+                    <div class="flex justify-between items-center mb-2"><label class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase">OpenRouter Keys</label><button onclick="addKeyField('openrouter')" class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded hover:bg-purple-100 transition" data-i18n="addBtn">+ Add</button></div>
                     <div id="openrouter-keys-container" class="space-y-2"></div>
                 </div>
-                
-                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg text-xs text-yellow-700 dark:text-yellow-400 leading-relaxed flex gap-2">
-                    <i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i>
-                    <span>در صورت بروز خطای محدودیت (429)، سیستم به طور خودکار از کلید بعدی استفاده می‌کند.</span>
-                </div>
+                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg text-xs text-yellow-700 dark:text-yellow-400 leading-relaxed flex gap-2"><i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i><span data-i18n="keyInfo">Info</span></div>
             </div>
-
-            <div class="mt-4 pt-4 border-t border-gray-100 dark:border-dark-border">
-                <button onclick="saveSettings()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-blue-700 transition">ذخیره تنظیمات</button>
-            </div>
+            <div class="mt-4 pt-4 border-t border-gray-100 dark:border-dark-border"><button onclick="saveSettings()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-indigo-700 transition" data-i18n="saveBtn">Save</button></div>
         </div>
     </div>
 
-    <!-- Drawer (History & Edu) -->
+    <!-- Drawer -->
     <div id="drawer-overlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
-    <div id="drawer-panel" class="fixed top-0 right-0 h-full w-96 max-w-[90%] bg-white dark:bg-dark-card shadow-2xl z-[51] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div id="drawer-panel" class="fixed top-0 right-0 rtl:right-0 ltr:left-auto ltr:right-0 h-full w-96 max-w-[90%] bg-white dark:bg-dark-card shadow-2xl z-[51] transform translate-x-full transition-transform duration-300 flex flex-col">
         <div class="p-4 border-b border-gray-100 dark:border-dark-border flex justify-between items-center bg-gray-50 dark:bg-dark-bg">
             <h2 id="drawer-title" class="font-bold flex items-center gap-2 dark:text-white">Title</h2>
             <button onclick="closeDrawer()" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -278,456 +189,199 @@
     </div>
 
     <script>
-        let currentProvider = 'gemini';
-        let activeDrawer = null;
-        
-        // State for Rotation
-        let geminiKeys = [];
-        let openRouterKeys = [];
+        const I18N = {
+            fa: { appTitle: "Ultimate Translator", loading: "در حال بارگذاری...", chars: "کاراکتر", waiting: "منتظر ترجمه...", generatingTip: "تولید نکته...", translateBtn: "ترجمه و آموزش", settingsTitle: "تنظیمات پیشرفته", appLangLabel: "زبان برنامه (App Language)", toneLabel: "لحن ترجمه (Tone)", addBtn: "+ افزودن", keyInfo: "در صورت بروز خطای محدودیت (429)، سیستم به طور خودکار از کلید بعدی استفاده می‌کند.", saveBtn: "ذخیره تنظیمات", inputPlaceholder: "متن خود را اینجا بنویسید...", historyTitle: "تاریخچه ترجمه", eduTitle: "نکات آموزشی", emptyHistory: "تاریخچه خالی است", emptyEdu: "هنوز نکته‌ای نیست.", clearHistory: "حذف تاریخچه", clearEdu: "حذف نکات", original: "متن اصلی:", translation: "ترجمه:", tip: "نکته آموزشی:", saveToast: "ذخیره شد", copyToast: "کپی شد", errorToast: "خطا در ترجمه", autoDetect: "✨ تشخیص خودکار", savedTip: "نکته ذخیره شد", tones: { normal: "🔵 معمولی (Standard)", formal: "👔 رسمی و اداری", informal: "🤝 دوستانه و صمیمی", academic: "🎓 آکادمیک و علمی", technical: "⚙️ تخصصی و فنی", simple: "👶 ساده و روان", story: "📖 داستانی", sarcastic: "😏 کنایه‌آمیز", witty: "😎 شوخ‌طبع", kids: "🎈 کودکانه", angry: "😡 عصبانی", romantic: "❤️ عاشقانه", poetic: "📜 شاعرانه", emoji: "😀 پر از ایموجی", bullet: "📝 نکته‌وار" } },
+            en: { appTitle: "Ultimate Translator", loading: "Loading...", chars: "chars", waiting: "Waiting for translation...", generatingTip: "Generating tip...", translateBtn: "Translate & Learn", settingsTitle: "Advanced Settings", appLangLabel: "App Language", toneLabel: "Translation Tone", addBtn: "+ Add", keyInfo: "System auto-rotates keys on 429 rate limit errors.", saveBtn: "Save Settings", inputPlaceholder: "Type your text here...", historyTitle: "Translation History", eduTitle: "Educational Tips", emptyHistory: "History is empty", emptyEdu: "No tips yet.", clearHistory: "Clear History", clearEdu: "Clear Tips", original: "Original:", translation: "Translation:", tip: "Educational Tip:", saveToast: "Settings Saved", copyToast: "Copied!", errorToast: "Translation Error", autoDetect: "✨ Auto Detect", savedTip: "Tip Saved!", tones: { normal: "🔵 Standard", formal: "👔 Formal/Professional", informal: "🤝 Friendly/Informal", academic: "🎓 Academic", technical: "⚙️ Technical", simple: "👶 Simple", story: "📖 Storytelling", sarcastic: "😏 Sarcastic", witty: "😎 Witty", kids: "🎈 For Kids", angry: "😡 Angry", romantic: "❤️ Romantic", poetic: "📜 Poetic", emoji: "😀 Emoji Heavy", bullet: "📝 Bullet Points" } }
+        };
+        const LANG_OPTIONS = [{ code: 'fa', name: 'فارسی' }, { code: 'en', name: 'English' }, { code: 'ar', name: 'العربية' }, { code: 'de', name: 'Deutsch' }, { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' }, { code: 'tr', name: 'Türkçe' }, { code: 'ru', name: 'Russian' }, { code: 'ja', name: 'Japanese' }, { code: 'zh', name: 'Chinese' }, { code: 'it', name: 'Italian' }];
+
+        let currentProvider = 'gemini', activeDrawer = null, appLang = 'fa', geminiKeys = [], openRouterKeys = [];
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            loadTheme();
             loadSettings();
-            if(geminiKeys.length > 0 || openRouterKeys.length > 0) fetchModels();
+            applyLanguage(appLang);
+            
+            // Only fetch if we have keys to avoid empty loading state
+            const keys = currentProvider === 'gemini' ? geminiKeys : openRouterKeys;
+            if(keys.length > 0 && keys[0]) fetchModels();
             
             document.getElementById('input-text').addEventListener('input', function() {
                 document.getElementById('char-count').innerText = this.value.length;
                 if(this.value.trim()) this.dir = /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/.test(this.value[0]) ? 'rtl' : 'ltr';
             });
-            
-            // Update active tone indicator
             updateToneIndicator();
-
-            // Register Service Worker
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('Service Worker registered', reg))
-                    .catch(err => console.error('Service Worker registration failed', err));
-            }
+            if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.log('SW fail', err));
         });
 
-        // --- API Rotation & Logic ---
+        function setAppLanguage(lang) { appLang = lang; applyLanguage(lang); }
+        function applyLanguage(lang) {
+            const t = I18N[lang]; document.documentElement.lang = lang; document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (t[k]) el.innerText = t[k]; });
+            document.getElementById('input-text').placeholder = t.inputPlaceholder;
+            const sSelect = document.getElementById('source-lang'), tSelect = document.getElementById('target-lang');
+            const savedS = sSelect.value, savedT = tSelect.value;
+            const genOpts = (isSource) => { let h = isSource ? `<option value="auto" class="font-bold">${t.autoDetect}</option><option disabled>──────────</option>` : ''; LANG_OPTIONS.forEach(l => h += `<option value="${l.code}">${l.name}</option>`); return h; };
+            sSelect.innerHTML = genOpts(true); tSelect.innerHTML = genOpts(false);
+            sSelect.value = savedS || 'auto'; tSelect.value = savedT || (lang === 'fa' ? 'en' : 'fa'); // Smart default
+            const toneSelect = document.getElementById('tone-select'), savedTone = toneSelect.value;
+            let toneHtml = ''; for (const [key, label] of Object.entries(t.tones)) toneHtml += `<option value="${key}">${label}</option>`;
+            toneSelect.innerHTML = toneHtml; toneSelect.value = savedTone || 'normal';
+        }
+        function getTrans(key) { return I18N[appLang][key] || key; }
 
         async function fetchWithRotation(url, options, provider) {
             let keys = provider === 'gemini' ? geminiKeys : openRouterKeys;
-            if (keys.length === 0) throw new Error("هیچ کلید API یافت نشد.");
-
-            let lastError = null;
-
+            if (!keys || keys.length === 0 || !keys[0]) throw new Error("No API Key");
             for (let i = 0; i < keys.length; i++) {
                 try {
-                    // Inject Key dynamically
-                    let currentUrl = url;
-                    let currentOptions = { ...options };
-
-                    if (provider === 'gemini') {
-                        currentUrl = url.replace('KEY_PLACEHOLDER', keys[i]);
-                    } else {
-                        currentOptions.headers = { ...currentOptions.headers, "Authorization": `Bearer ${keys[i]}` };
-                    }
-
-                    const response = await fetch(currentUrl, currentOptions);
-
-                    // If rate limit or unauthorized, throw to trigger rotation
-                    if (response.status === 429 || response.status === 401 || response.status === 403) {
-                        console.warn(`Key ${i + 1} failed (${response.status}). Trying next...`);
-                        throw new Error(`Key Error: ${response.status}`);
-                    }
-
-                    const data = await response.json();
+                    let cUrl = url, cOpt = { ...options };
+                    if (provider === 'gemini') cUrl = url.replace('KEY_PLACEHOLDER', keys[i]); else cOpt.headers = { ...cOpt.headers, "Authorization": `Bearer ${keys[i]}` };
+                    const res = await fetch(cUrl, cOpt);
+                    if ([429, 401, 403].includes(res.status)) throw new Error(`Status ${res.status}`);
+                    const data = await res.json();
                     if (data.error) throw new Error(data.error.message);
-                    
-                    return data; // Success
-
-                } catch (err) {
-                    lastError = err;
-                    if (i === keys.length - 1) throw lastError; // All keys failed
-                }
+                    return data;
+                } catch (err) { if (i === keys.length - 1) throw err; }
             }
         }
 
         async function translateText() {
             const text = document.getElementById('input-text').value.trim();
             if (!text) return;
+            const btn = document.getElementById('translate-btn'), display = document.getElementById('output-display'), badge = document.getElementById('model-badge'), eduStatus = document.getElementById('edu-status');
+            btn.disabled = true; btn.classList.add('opacity-70'); document.getElementById('output-placeholder').classList.add('hidden');
+            display.innerText = ''; display.classList.add('typing-cursor'); badge.style.opacity = '0'; eduStatus.style.opacity = '0';
             
-            const sLang = document.getElementById('source-lang').value;
-            const tLang = document.getElementById('target-lang').value;
-            const model = document.getElementById('model-select').value;
-            const tone = document.getElementById('tone-select').value;
+            const sLang = document.getElementById('source-lang').value, tLang = document.getElementById('target-lang').value, model = document.getElementById('model-select').value, tone = document.getElementById('tone-select').value;
+            display.dir = ['fa', 'ar', 'ur'].includes(tLang) ? 'rtl' : 'ltr'; display.style.textAlign = display.dir === 'rtl' ? 'right' : 'left';
             
-            // UI Prep
-            const btn = document.getElementById('translate-btn');
-            const display = document.getElementById('output-display');
-            const badge = document.getElementById('model-badge');
-            const eduStatus = document.getElementById('edu-status');
-
-            btn.disabled = true; btn.classList.add('opacity-70');
-            document.getElementById('output-placeholder').classList.add('hidden');
-            display.innerText = ''; display.classList.add('typing-cursor');
-            badge.style.opacity = '0'; eduStatus.style.opacity = '0';
-            
-            const rtlLangs = ['fa', 'ar', 'ur'];
-            display.dir = rtlLangs.includes(tLang) ? 'rtl' : 'ltr';
-
             const sTxt = document.getElementById('source-lang').options[document.getElementById('source-lang').selectedIndex].text;
             const tTxt = document.getElementById('target-lang').options[document.getElementById('target-lang').selectedIndex].text;
-            
-            const prompt = `Translate to ${tTxt}. Source: ${sLang === 'auto' ? 'Auto Detect' : sTxt}. Tone: ${tone}. Output ONLY the translation. Input: ${text}`;
+            const prompt = `Translate to ${tTxt}. Source: ${sLang==='auto'?'Auto':sTxt}. Tone: ${tone}. Output ONLY the translation. Input: ${text}`;
 
             try {
-                let finalTranslation = "";
-                let data;
-
+                let trans = "", data;
                 if (currentProvider === 'gemini') {
-                    data = await fetchWithRotation(
-                        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=KEY_PLACEHOLDER`, 
-                        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) },
-                        'gemini'
-                    );
-                    finalTranslation = data.candidates[0].content.parts[0].text;
+                    data = await fetchWithRotation(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=KEY_PLACEHOLDER`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) }, 'gemini');
+                    trans = data.candidates[0].content.parts[0].text;
                 } else {
-                    data = await fetchWithRotation(
-                        "https://openrouter.ai/api/v1/chat/completions",
-                        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }] }) },
-                        'openrouter'
-                    );
-                    finalTranslation = data.choices[0].message.content;
+                    data = await fetchWithRotation("https://openrouter.ai/api/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }] }) }, 'openrouter');
+                    trans = data.choices[0].message.content;
                 }
-
-                // Typewriter Effect
-                const chars = finalTranslation.split('');
-                for (let i = 0; i < chars.length; i++) {
-                    display.innerText += chars[i];
-                    display.scrollTop = display.scrollHeight;
-                    await new Promise(r => setTimeout(r, 10));
-                }
-
+                const chars = trans.split(''); for (let i = 0; i < chars.length; i++) { display.innerText += chars[i]; display.scrollTop = display.scrollHeight; await new Promise(r => setTimeout(r, 8)); }
                 display.classList.remove('typing-cursor');
-                addToHistory(text, finalTranslation, sLang, tLang);
-                badge.innerText = `${model.split('/').pop()} • ${tone}`;
-                badge.style.opacity = '1';
-                
-                generateEducationTip(text, finalTranslation, sTxt, tTxt, model);
-
-            } catch (err) {
-                display.innerText = "خطا: " + err.message;
-                showToast("خطا در ترجمه (کلیدها را بررسی کنید)", "error");
-                display.classList.remove('typing-cursor');
-            } finally {
-                btn.disabled = false; btn.classList.remove('opacity-70');
-            }
+                try { addToHistory(text, trans, sLang, tLang); } catch(e){}
+                badge.innerText = `${model.split('/').pop()} • ${tone}`; badge.style.opacity = '1';
+                generateEducationTip(text, trans, sTxt, tTxt, model);
+            } catch (err) { display.innerText = "Error: " + err.message; showToast(getTrans('errorToast'), "error"); display.classList.remove('typing-cursor'); } 
+            finally { btn.disabled = false; btn.classList.remove('opacity-70'); }
         }
 
         async function generateEducationTip(original, translated, sLang, tLang, model) {
-            const eduStatus = document.getElementById('edu-status');
-            eduStatus.style.opacity = '1';
-            
-            // MIXED LANGUAGE PROMPT
-            const prompt = `Act as a bilingual language teacher (Persian/English).
-            Original (${sLang}): "${original}"
-            Translated (${tLang}): "${translated}"
-            
-            Task: Provide ONE useful educational tip about a word choice, grammar rule, or nuance in this translation.
-            
-            CRITICAL STYLE RULES:
-            1. Write the explanation primarily in Persian (Farsi).
-            2. BUT, keep the specific English terms, grammar rules (like "Present Perfect", "Idiom"), or the specific words being discussed in ENGLISH.
-            3. Do NOT translate the technical terms to Farsi.
-            4. Example format: "در این جمله از ساختار 'Present Perfect' استفاده شده است که..." or "کلمه 'Appreciate' در اینجا به معنای..."
-            5. Keep it short and clear.`;
-
+            const eduStatus = document.getElementById('edu-status'); eduStatus.style.opacity = '1'; eduStatus.innerHTML = `<i data-lucide="sparkles" class="w-3 h-3"></i> ${getTrans('generatingTip')}`; lucide.createIcons();
+            let prompt = appLang === 'fa' ? `Act as a bilingual teacher. Original (${sLang}): "${original}". Translated (${tLang}): "${translated}". ONE tip (grammar/vocab). Explain in PERSIAN, tech terms in ENGLISH. Short.` : `Act as teacher. Original (${sLang}): "${original}". Translated (${tLang}): "${translated}". ONE tip (grammar/vocab). Explain in ENGLISH. Short.`;
             try {
-                let tipText = "";
-                let data;
-
+                let tip = "", data;
                 if (currentProvider === 'gemini') {
-                    data = await fetchWithRotation(
-                        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=KEY_PLACEHOLDER`,
-                        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) },
-                        'gemini'
-                    );
-                    tipText = data.candidates[0].content.parts[0].text;
+                    data = await fetchWithRotation(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=KEY_PLACEHOLDER`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) }, 'gemini');
+                    tip = data.candidates[0].content.parts[0].text;
                 } else {
-                    data = await fetchWithRotation(
-                        "https://openrouter.ai/api/v1/chat/completions",
-                        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }] }) },
-                        'openrouter'
-                    );
-                    tipText = data.choices[0].message.content;
+                    data = await fetchWithRotation("https://openrouter.ai/api/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }] }) }, 'openrouter');
+                    tip = data.choices[0].message.content;
                 }
-                
-                // Save & Notify
-                const eduHistory = JSON.parse(localStorage.getItem('eduHistory') || '[]');
-                const newTip = { 
-                    id: Date.now(), 
-                    date: new Date().toLocaleDateString('fa-IR'),
-                    original, translated, tip: tipText,
-                    langs: `${sLang} → ${tLang}`
-                };
-                localStorage.setItem('eduHistory', JSON.stringify([newTip, ...eduHistory].slice(0, 50)));
-                
-                eduStatus.innerHTML = '<i data-lucide="check-circle" class="w-3 h-3"></i> نکته ذخیره شد';
-                document.getElementById('new-tip-dot').classList.remove('hidden');
-                setTimeout(() => { eduStatus.style.opacity = '0'; }, 3000);
-
-            } catch (e) {
-                console.error("Edu Error", e);
-                eduStatus.innerHTML = 'خطا در تولید نکته';
-            }
+                const h = JSON.parse(localStorage.getItem('eduHistory') || '[]');
+                localStorage.setItem('eduHistory', JSON.stringify([{ id: Date.now(), date: new Date().toLocaleDateString(appLang==='fa'?'fa-IR':'en-US'), original, translated, tip, langs: `${sLang} → ${tLang}` }, ...h].slice(0, 50)));
+                eduStatus.innerHTML = `<i data-lucide="check-circle" class="w-3 h-3"></i> ${getTrans('savedTip')}`; document.getElementById('new-tip-dot').classList.remove('hidden'); lucide.createIcons(); setTimeout(() => eduStatus.style.opacity = '0', 3000);
+            } catch (e) { console.error(e); eduStatus.innerHTML = 'Error Tip'; }
         }
 
-        // --- Settings UI (Multiple Keys) ---
-
-        function renderKeyInputs(provider) {
-            const container = document.getElementById(`${provider}-keys-container`);
-            const keys = provider === 'gemini' ? geminiKeys : openRouterKeys;
-            container.innerHTML = '';
-
-            keys.forEach((key, index) => {
-                const div = document.createElement('div');
-                div.className = 'flex items-center gap-2 animate-in fade-in slide-in-from-left-2 duration-300';
-                div.innerHTML = `
-                    <div class="relative flex-1">
-                        <input type="password" value="${key}" id="${provider}-key-${index}" 
-                            class="w-full p-2.5 pr-10 rounded-lg border border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-bg dark:text-white font-mono text-xs outline-none focus:ring-1 focus:ring-blue-500 transition-all" 
-                            onchange="updateKey('${provider}', ${index}, this.value)">
-                        <button onclick="toggleKeyVis('${provider}', ${index})" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-500">
-                            <i data-lucide="eye" class="w-4 h-4" id="${provider}-eye-${index}"></i>
-                        </button>
-                    </div>
-                    <button onclick="copyKey('${key}')" class="p-2 rounded-lg bg-gray-100 dark:bg-dark-border hover:bg-blue-100 text-gray-500 hover:text-blue-600 transition" title="کپی"><i data-lucide="copy" class="w-4 h-4"></i></button>
-                    <button onclick="removeKey('${provider}', ${index})" class="p-2 rounded-lg bg-red-50 dark:bg-red-900/20 hover:bg-red-100 text-red-500 transition" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                `;
-                container.appendChild(div);
-            });
-            lucide.createIcons();
+        // --- Standard UI ---
+        function renderKeyInputs(p) {
+            const c = document.getElementById(`${p}-keys-container`); const keys = p === 'gemini' ? geminiKeys : openRouterKeys; c.innerHTML = '';
+            keys.forEach((k, i) => {
+                const d = document.createElement('div'); d.className = 'flex items-center gap-2';
+                d.innerHTML = `<div class="relative flex-1"><input type="password" value="${k}" id="${p}-key-${i}" class="w-full p-2.5 pr-10 rounded-lg border border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-bg dark:text-white font-mono text-xs outline-none focus:ring-1 focus:ring-indigo-500 transition-all" onchange="updateKey('${p}',${i},this.value)"><button onclick="toggleKeyVis('${p}',${i})" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400"><i data-lucide="eye" class="w-4 h-4" id="${p}-eye-${i}"></i></button></div><button onclick="removeKey('${p}',${i})" class="p-2 rounded-lg bg-red-50 text-red-500 hover:bg-red-100"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
+                c.appendChild(d);
+            }); lucide.createIcons();
         }
-
-        function addKeyField(provider) {
-            if (provider === 'gemini') geminiKeys.push('');
-            else openRouterKeys.push('');
-            renderKeyInputs(provider);
-        }
-
-        function updateKey(provider, index, value) {
-            if (provider === 'gemini') geminiKeys[index] = value;
-            else openRouterKeys[index] = value;
-        }
-
-        function removeKey(provider, index) {
-            if (provider === 'gemini') geminiKeys.splice(index, 1);
-            else openRouterKeys.splice(index, 1);
-            renderKeyInputs(provider);
-        }
-
-        function toggleKeyVis(provider, index) {
-            const input = document.getElementById(`${provider}-key-${index}`);
-            const icon = document.getElementById(`${provider}-eye-${index}`);
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.setAttribute('data-lucide', 'eye-off');
-            } else {
-                input.type = 'password';
-                icon.setAttribute('data-lucide', 'eye');
-            }
-            lucide.createIcons();
-        }
-
-        function copyKey(key) {
-            navigator.clipboard.writeText(key);
-            showToast('کلید کپی شد');
-        }
-
-        // --- Enhanced Drawer (Card UI) ---
+        function addKeyField(p) { if(p==='gemini') geminiKeys.push(''); else openRouterKeys.push(''); renderKeyInputs(p); }
+        function updateKey(p, i, v) { if(p==='gemini') geminiKeys[i]=v; else openRouterKeys[i]=v; }
+        function removeKey(p, i) { if(p==='gemini') geminiKeys.splice(i,1); else openRouterKeys.splice(i,1); renderKeyInputs(p); }
+        function toggleKeyVis(p, i) { const el=document.getElementById(`${p}-key-${i}`), ic=document.getElementById(`${p}-eye-${i}`); if(el.type==='password'){el.type='text';ic.setAttribute('data-lucide','eye-off');}else{el.type='password';ic.setAttribute('data-lucide','eye');} lucide.createIcons(); }
 
         function toggleDrawer(type) {
-            const panel = document.getElementById('drawer-panel');
-            const overlay = document.getElementById('drawer-overlay');
-            const content = document.getElementById('drawer-content');
-            const title = document.getElementById('drawer-title');
-            
-            content.innerHTML = '';
-            
+            const p = document.getElementById('drawer-panel'), o = document.getElementById('drawer-overlay'), c = document.getElementById('drawer-content'), t = document.getElementById('drawer-title'), f = document.getElementById('drawer-footer'), tr = I18N[appLang];
+            c.innerHTML = '';
             if (type === 'history') {
-                title.innerHTML = '<i data-lucide="history" class="w-5 h-5 text-blue-500"></i> تاریخچه ترجمه';
-                const h = JSON.parse(localStorage.getItem('history') || '[]');
-                if (h.length === 0) content.innerHTML = '<div class="text-center text-gray-400 mt-10">خالی</div>';
-                else {
-                    content.innerHTML = h.map(i => `
-                        <div class="p-3 bg-white dark:bg-dark-bg rounded-xl border border-gray-100 dark:border-dark-border hover:border-blue-400 shadow-sm cursor-pointer transition-all" onclick="loadHist(${i.id})">
-                            <div class="text-xs text-gray-400 mb-1 flex justify-between"><span>${i.s} -> ${i.tg}</span></div>
-                            <div class="text-sm text-gray-700 dark:text-gray-300 line-clamp-1">${i.o}</div>
-                            <div class="text-sm text-blue-600 line-clamp-1 dir-rtl">${i.t}</div>
-                        </div>
-                    `).join('');
-                }
-            } else if (type === 'edu') {
-                title.innerHTML = '<i data-lucide="graduation-cap" class="w-5 h-5 text-yellow-500"></i> نکات آموزشی';
-                document.getElementById('new-tip-dot').classList.add('hidden');
-                const e = JSON.parse(localStorage.getItem('eduHistory') || '[]');
-                if (e.length === 0) content.innerHTML = '<div class="text-center text-gray-400 mt-10">هنوز نکته‌ای نیست.</div>';
-                else {
-                    content.innerHTML = e.map(i => `
-                        <div class="bg-white dark:bg-dark-bg rounded-2xl border border-gray-200 dark:border-dark-border shadow-sm overflow-hidden">
-                            <!-- Header -->
-                            <div class="px-4 py-2 bg-gray-50 dark:bg-dark-border flex justify-between text-xs text-gray-500 dark:text-gray-400">
-                                <span>${i.date}</span>
-                                <span>${i.langs}</span>
-                            </div>
-                            
-                            <!-- Body -->
-                            <div class="p-4 space-y-3">
-                                <!-- Original -->
-                                <div class="bg-edu-blue dark:bg-blue-900/20 p-3 rounded-xl border border-blue-100 dark:border-blue-800">
-                                    <div class="text-xs font-bold text-edu-blueText dark:text-blue-300 mb-1">متن اصلی:</div>
-                                    <div class="text-sm text-gray-800 dark:text-gray-200 dir-ltr text-left">${i.original}</div>
-                                </div>
-                                
-                                <!-- Translation -->
-                                <div class="bg-edu-green dark:bg-green-900/20 p-3 rounded-xl border border-green-100 dark:border-green-800">
-                                    <div class="text-xs font-bold text-edu-greenText dark:text-green-300 mb-1">ترجمه:</div>
-                                    <div class="text-sm text-gray-800 dark:text-gray-200 dir-rtl">${i.translated}</div>
-                                </div>
-                                
-                                <!-- Tip -->
-                                <div class="bg-edu-yellow dark:bg-yellow-900/20 p-3 rounded-xl border border-yellow-100 dark:border-yellow-800">
-                                    <div class="text-xs font-bold text-edu-yellowText dark:text-yellow-300 mb-1">نکته آموزشی:</div>
-                                    <div class="text-sm text-gray-800 dark:text-gray-200 leading-relaxed text-right dir-rtl">
-                                        ${i.tip.replace(/\*\*(.*?)\*\*/g, '<span class="font-bold text-black dark:text-white">$1</span>')}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('');
-                }
+                t.innerHTML = `<i data-lucide="history" class="w-5 h-5 text-indigo-500"></i> ${tr.historyTitle}`;
+                const h = JSON.parse(localStorage.getItem('history')||'[]');
+                if(h.length===0) c.innerHTML = `<div class="text-center text-gray-400 mt-10">${tr.emptyHistory}</div>`;
+                else c.innerHTML = h.map(i => `<div class="p-3 bg-white dark:bg-dark-bg rounded-xl border border-gray-100 dark:border-dark-border hover:border-indigo-400 shadow-sm cursor-pointer transition-all" onclick="loadHist(${i.id})"><div class="text-xs text-gray-400 mb-1 flex justify-between"><span>${i.s} -> ${i.tg}</span></div><div class="text-sm text-gray-700 dark:text-gray-300 line-clamp-1">${i.o}</div><div class="text-sm text-indigo-600 line-clamp-1 dir-rtl" style="text-align:${i.tg==='en'?'left':'right'}">${i.t}</div></div>`).join('');
+                f.innerHTML = `<button onclick="localStorage.removeItem('history'); toggleDrawer('history')" class="w-full py-2 text-red-500 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 rounded-xl text-sm font-bold">${tr.clearHistory}</button>`;
+            } else {
+                t.innerHTML = `<i data-lucide="graduation-cap" class="w-5 h-5 text-yellow-500"></i> ${tr.eduTitle}`; document.getElementById('new-tip-dot').classList.add('hidden');
+                const e = JSON.parse(localStorage.getItem('eduHistory')||'[]');
+                if(e.length===0) c.innerHTML = `<div class="text-center text-gray-400 mt-10">${tr.emptyEdu}</div>`;
+                else c.innerHTML = e.map(i => `<div class="bg-white dark:bg-dark-bg rounded-2xl border border-gray-200 dark:border-dark-border shadow-sm overflow-hidden"><div class="px-4 py-2 bg-gray-50 dark:bg-dark-border flex justify-between text-xs text-gray-500 dark:text-gray-400"><span>${i.date}</span><span>${i.langs}</span></div><div class="p-4 space-y-3"><div class="bg-edu-blue dark:bg-blue-900/20 p-3 rounded-xl border border-blue-100 dark:border-blue-800"><div class="text-xs font-bold text-edu-blueText dark:text-blue-300 mb-1">${tr.original}</div><div class="text-sm text-gray-800 dark:text-gray-200 dir-ltr text-left">${i.original}</div></div><div class="bg-edu-green dark:bg-green-900/20 p-3 rounded-xl border border-green-100 dark:border-green-800"><div class="text-xs font-bold text-edu-greenText dark:text-green-300 mb-1">${tr.translation}</div><div class="text-sm text-gray-800 dark:text-gray-200 dir-rtl" style="text-align:${appLang==='en'?'left':'right'}">${i.translated}</div></div><div class="bg-edu-yellow dark:bg-yellow-900/20 p-3 rounded-xl border border-yellow-100 dark:border-yellow-800"><div class="text-xs font-bold text-edu-yellowText dark:text-yellow-300 mb-1">${tr.tip}</div><div class="text-sm text-gray-800 dark:text-gray-200 leading-relaxed text-right dir-rtl" style="text-align:${appLang==='en'?'left':'right'}; direction:${appLang==='en'?'ltr':'rtl'}">${i.tip.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div></div></div></div>`).join('');
+                f.innerHTML = `<button onclick="localStorage.removeItem('eduHistory'); toggleDrawer('edu')" class="w-full py-2 text-red-500 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 rounded-xl text-sm font-bold">${tr.clearEdu}</button>`;
             }
+            o.classList.remove('hidden'); setTimeout(() => { o.classList.remove('opacity-0'); p.classList.remove(appLang==='fa'?'translate-x-full':'-translate-x-full','rtl:translate-x-full','ltr:-translate-x-full'); }, 10); lucide.createIcons();
+        }
+        function closeDrawer() { const p=document.getElementById('drawer-panel'), o=document.getElementById('drawer-overlay'); if(appLang==='fa') p.classList.add('translate-x-full'); else p.classList.add('-translate-x-full'); o.classList.add('opacity-0'); setTimeout(()=>o.classList.add('hidden'),300); }
+        function loadHist(id) { const h = JSON.parse(localStorage.getItem('history')); const i = h.find(x => x.id == id); if (i) { document.getElementById('input-text').value = i.o; document.getElementById('output-display').innerText = i.t; document.getElementById('output-placeholder').classList.add('hidden'); closeDrawer(); } }
 
-            overlay.classList.remove('hidden');
-            setTimeout(() => { overlay.classList.remove('opacity-0'); panel.classList.remove('translate-x-full'); }, 10);
-            lucide.createIcons();
-        }
-
-        function closeDrawer() {
-            const panel = document.getElementById('drawer-panel');
-            const overlay = document.getElementById('drawer-overlay');
-            panel.classList.add('translate-x-full');
-            overlay.classList.add('opacity-0');
-            setTimeout(() => overlay.classList.add('hidden'), 300);
-        }
-
-        function loadHist(id) {
-            const h = JSON.parse(localStorage.getItem('history'));
-            const i = h.find(x => x.id == id);
-            if (i) {
-                document.getElementById('input-text').value = i.o;
-                document.getElementById('output-display').innerText = i.t;
-                document.getElementById('output-placeholder').classList.add('hidden');
-                closeDrawer();
-            }
-        }
-
-        // --- Core Functions ---
-        function addToHistory(o, t, s, tg) {
-            const h = JSON.parse(localStorage.getItem('history') || '[]');
-            localStorage.setItem('history', JSON.stringify([{id:Date.now(), o, t, s, tg}, ...h].slice(0,50)));
-        }
-        function handleSwap() {
-            const s = document.getElementById('source-lang'); const t = document.getElementById('target-lang');
-            if(s.value === 'auto') { showToast("در حالت خودکار جابجایی ممکن نیست"); return; }
-            const tmp = s.value; s.value = t.value; t.value = tmp;
-            const i = document.getElementById('input-text'); const o = document.getElementById('output-display');
-            const old = i.value; i.value = o.innerText; o.innerText = '';
-            document.getElementById('output-placeholder').classList.remove('hidden');
-        }
-        function handleCopy() { const t=document.getElementById('output-display').innerText; if(t) navigator.clipboard.writeText(t).then(()=>showToast("کپی شد")); }
+        function handleSwap() { const s=document.getElementById('source-lang'), t=document.getElementById('target-lang'); if(s.value==='auto') return showToast("No Auto Swap"); const tm=s.value; s.value=t.value; t.value=tm; const i=document.getElementById('input-text'), o=document.getElementById('output-display'); i.value=o.innerText; o.innerText=''; document.getElementById('output-placeholder').classList.remove('hidden'); }
+        function handleCopy() { navigator.clipboard.writeText(document.getElementById('output-display').innerText).then(()=>showToast(getTrans('copyToast'))); }
         function handleClear() { document.getElementById('input-text').value=''; document.getElementById('output-display').innerText=''; document.getElementById('output-placeholder').classList.remove('hidden'); }
-        function handlePaste() { navigator.clipboard.readText().then(t=>{document.getElementById('input-text').value=t}); }
+        function handlePaste() { navigator.clipboard.readText().then(t=>document.getElementById('input-text').value=t); }
         
         function setProvider(p) {
             currentProvider = p;
-            const active = "bg-gray-900 text-white shadow dark:bg-blue-600";
-            const inactive = "bg-transparent text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-800";
-            document.getElementById('btn-gemini').className = `flex-1 lg:flex-none px-8 py-2 rounded-lg text-sm font-bold transition-all ${p==='gemini'?active:inactive}`;
-            document.getElementById('btn-openrouter').className = `flex-1 lg:flex-none px-8 py-2 rounded-lg text-sm font-bold transition-all ${p==='openrouter'?active:inactive}`;
+            const a = "bg-gray-900 text-white shadow dark:bg-indigo-600", i = "bg-transparent text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-800";
+            document.getElementById('btn-gemini').className = `flex-1 lg:flex-none px-8 py-2 rounded-lg text-sm font-bold transition-all ${p==='gemini'?a:i}`;
+            document.getElementById('btn-openrouter').className = `flex-1 lg:flex-none px-8 py-2 rounded-lg text-sm font-bold transition-all ${p==='openrouter'?a:i}`;
             fetchModels();
         }
-        
         async function fetchModels(force=false) {
-             const s = document.getElementById('model-select'); const r = document.querySelector('#refresh-btn i');
-             let keys = currentProvider === 'gemini' ? geminiKeys : openRouterKeys;
-             if(keys.length === 0 || !keys[0]) { s.innerHTML='<option>کلید API را وارد کنید</option>'; return; }
-             
-             if(force) r.classList.add('animate-spin');
-             s.disabled=true; s.innerHTML='<option>در حال دریافت...</option>';
-             
+             const s = document.getElementById('model-select'), r = document.querySelector('#refresh-btn i'), keys = currentProvider === 'gemini' ? geminiKeys : openRouterKeys;
+             if(!keys || !keys[0] || keys[0] === '') { s.innerHTML=`<option>${getTrans('loading')}</option>`; return; }
+             if(force) r.classList.add('animate-spin'); s.disabled=true; s.innerHTML=`<option>${getTrans('loading')}</option>`;
              try {
                  let m = [];
                  if(currentProvider === 'gemini') {
-                     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${keys[0]}`);
-                     const d = await res.json();
-                     if(d.error) throw new Error(d.error.message);
+                     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${keys[0]}`); const d = await res.json();
                      m = d.models.filter(x=>x.supportedGenerationMethods.includes("generateContent")).map(x=>({id:x.name.replace('models/',''), name:x.displayName}));
                  } else {
-                     const res = await fetch("https://openrouter.ai/api/v1/models", {headers:{"Authorization":`Bearer ${keys[0]}`}});
-                     const d = await res.json();
+                     const res = await fetch("https://openrouter.ai/api/v1/models", {headers:{"Authorization":`Bearer ${keys[0]}`}}); const d = await res.json();
                      m = d.data.map(x=>({id:x.id, name:x.name}));
                  }
-                 s.innerHTML = '';
-                 m.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.innerText=x.name;s.appendChild(o)});
+                 s.innerHTML = ''; m.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.innerText=x.name;s.appendChild(o)});
                  if(currentProvider==='gemini'){const f=m.find(x=>x.id.includes('flash')); if(f) s.value=f.id;}
-             } catch(e) { s.innerHTML='<option>خطا در دریافت مدل‌ها</option>'; console.error(e); }
-             finally { s.disabled=false; if(force) r.classList.remove('animate-spin'); }
+             } catch(e) { s.innerHTML='<option>Error</option>'; } finally { s.disabled=false; if(force) r.classList.remove('animate-spin'); }
         }
 
-        function showToast(m, t='info') { const el=document.getElementById('toast'); document.getElementById('toast-msg').innerText=m; el.classList.remove('translate-y-[-200%]'); if(t==='error') el.classList.add('text-red-200'); else el.classList.remove('text-red-200'); setTimeout(()=>el.classList.add('translate-y-[-200%]'),3000); }
-        
-        function toggleSettings() { 
-            const m=document.getElementById('settings-modal'); const c=document.getElementById('settings-content'); 
-            if(m.classList.contains('hidden')){m.classList.remove('hidden'); setTimeout(()=>c.classList.remove('scale-95','opacity-0'),10);}
-            else{c.classList.add('scale-95','opacity-0'); setTimeout(()=>m.classList.add('hidden'),300);} 
+        function showToast(m,t='i'){const e=document.getElementById('toast');document.getElementById('toast-msg').innerText=m;e.classList.remove('translate-y-[-200%]');if(t==='error')e.classList.add('text-red-200');else e.classList.remove('text-red-200');setTimeout(()=>e.classList.add('translate-y-[-200%]'),3000);}
+        function toggleSettings(){const m=document.getElementById('settings-modal'),c=document.getElementById('settings-content');if(m.classList.contains('hidden')){m.classList.remove('hidden');setTimeout(()=>c.classList.remove('scale-95','opacity-0'),10);}else{c.classList.add('scale-95','opacity-0');setTimeout(()=>m.classList.add('hidden'),300);}}
+        function saveSettings(){
+            geminiKeys=geminiKeys.filter(k=>k.trim()!==''); openRouterKeys=openRouterKeys.filter(k=>k.trim()!=='');
+            localStorage.setItem('geminiKeys',JSON.stringify(geminiKeys)); localStorage.setItem('openRouterKeys',JSON.stringify(openRouterKeys));
+            localStorage.setItem('tone',document.getElementById('tone-select').value); localStorage.setItem('appLang',appLang);
+            renderKeyInputs('gemini'); renderKeyInputs('openrouter'); updateToneIndicator(); toggleSettings();
+            if(geminiKeys.length||openRouterKeys.length) { setProvider(currentProvider); fetchModels(true); } // Force refresh with current active
+            showToast(getTrans('saveToast'));
         }
-        
-        function saveSettings() { 
-            geminiKeys = geminiKeys.filter(k => k.trim() !== '');
-            openRouterKeys = openRouterKeys.filter(k => k.trim() !== '');
-            
-            localStorage.setItem('geminiKeys', JSON.stringify(geminiKeys)); 
-            localStorage.setItem('openRouterKeys', JSON.stringify(openRouterKeys)); 
-            localStorage.setItem('tone', document.getElementById('tone-select').value);
-            
-            renderKeyInputs('gemini');
-            renderKeyInputs('openrouter');
-            updateToneIndicator(); // Update dot
-            
-            toggleSettings(); 
-            if(geminiKeys.length || openRouterKeys.length) fetchModels(true); 
-            showToast("ذخیره شد"); 
+        function loadSettings(){
+            try{geminiKeys=JSON.parse(localStorage.getItem('geminiKeys')||'[]');}catch(e){geminiKeys=[]}
+            try{openRouterKeys=JSON.parse(localStorage.getItem('openRouterKeys')||'[]');}catch(e){openRouterKeys=[]}
+            if(geminiKeys.length===0)geminiKeys.push(''); if(openRouterKeys.length===0)openRouterKeys.push('');
+            document.getElementById('tone-select').value=localStorage.getItem('tone')||'normal';
+            appLang=localStorage.getItem('appLang')||'fa'; document.getElementById('app-lang-select').value=appLang;
+            renderKeyInputs('gemini'); renderKeyInputs('openrouter');
         }
-        
-        function loadSettings() { 
-            geminiKeys = JSON.parse(localStorage.getItem('geminiKeys') || '[]');
-            openRouterKeys = JSON.parse(localStorage.getItem('openRouterKeys') || '[]');
-            
-            if(geminiKeys.length === 0) geminiKeys.push('');
-            if(openRouterKeys.length === 0) openRouterKeys.push('');
-
-            document.getElementById('tone-select').value = localStorage.getItem('tone') || 'normal';
-            updateToneIndicator();
-            
-            renderKeyInputs('gemini');
-            renderKeyInputs('openrouter');
-        }
-
-        function updateToneIndicator() {
-            const tone = document.getElementById('tone-select').value;
-            const dot = document.getElementById('active-tone-dot');
-            if (tone !== 'normal') dot.classList.remove('hidden');
-            else dot.classList.add('hidden');
-        }
-
-        function toggleTheme() { document.documentElement.classList.toggle('dark'); localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light'); lucide.createIcons(); }
-        function loadTheme() { if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); }
+        function updateToneIndicator(){const t=document.getElementById('tone-select').value,d=document.getElementById('active-tone-dot');if(t!=='normal')d.classList.remove('hidden');else d.classList.add('hidden');}
+        function toggleTheme(){document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');lucide.createIcons();}
+        function loadTheme(){if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}
 
         setProvider('gemini');
     </script>
